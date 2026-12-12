@@ -814,6 +814,123 @@
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]) .hero .btn-primary{color:#fff;}
   }
+
+  /* ---------- Cartes logiciels ---------- */
+  .software-head > div{min-width:0;}
+  .soft-tag{display:inline-block; margin-top:6px; font-size:12px; font-weight:700; color:var(--orange-ink); background:var(--orange-100); padding:3px 10px; border-radius:100px;}
+  .soft-intro{font-size:15px; color:var(--text-2); margin:-6px 0 18px;}
+  .soft-more{display:block; font-weight:600; font-size:14.5px; color:var(--blue-600); margin:-4px 0 14px;}
+  .soft-devis .soft-price b{font-family:var(--font-display);}
+  .software-card:first-child{border-top-color:var(--violet-600);}
+  .software-card:first-child .software-ico{background:linear-gradient(135deg,#8B5CF6,#6D28D9);}
+  .software-card:first-child .software-list svg{color:var(--violet-600);}
+  .software-card:nth-child(2){border-top-color:var(--blue-600);}
+  .software-card:nth-child(2) .software-ico{background:linear-gradient(135deg,#2563EB,#1440B8);}
+  .software-card:nth-child(2) .software-list svg{color:var(--blue-600);}
+  .software-card:nth-child(3){border-top-color:var(--green-600);}
+  .software-card:nth-child(3) .software-ico{background:linear-gradient(135deg,#10B981,#047857);}
+  .software-card:nth-child(3) .software-list svg{color:var(--green-600);}
+  @media (min-width:1100px){ .software-grid{grid-template-columns:repeat(3,1fr);} }
+  /* ---------- Page de vente ---------- */
+  .lp-hero{padding:calc(var(--nav-h) + 40px) 0 56px; color:#fff;
+    background:radial-gradient(600px 360px at 90% 10%, rgba(249,115,22,.3), transparent 60%), linear-gradient(150deg,#0B1F4D 0%,#1440B8 55%,#2563EB 100%);}
+  .lp-hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center;}
+  .lp-back{display:inline-block; color:#C9DAFF; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:18px;}
+  .lp-eyebrow{color:#FDBA74 !important;}
+  .lp-hero h1{font-size:clamp(30px,4.2vw,48px); line-height:1.1; font-weight:800;}
+  .lp-sub{color:#E3ECFF; font-size:17.5px; margin-top:16px; max-width:560px;}
+  .lp-price{display:flex; flex-direction:column; margin:24px 0 18px;}
+  .lp-price b{font-family:var(--font-mono); font-size:30px;}
+  .lp-price span{color:#C9DAFF; font-size:14px;}
+  .lp-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .lp-actions.center{justify-content:center;}
+  .lp-actions .btn svg{width:16px; height:16px;}
+  .lp-hero .btn-outline{color:#fff; border-color:rgba(255,255,255,.4); background:rgba(255,255,255,.06);}
+  .lp-hero .btn-outline:hover{background:rgba(255,255,255,.14); color:#fff;}
+  .btn-ghost-share{background:transparent; border:1px solid transparent; color:inherit; text-decoration:underline; text-underline-offset:3px;}
+  .lp-hero .btn-ghost-share{color:#E3ECFF;}
+  .lp-shot{position:relative; border:0; padding:0; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.35); cursor:zoom-in; background:#000;}
+  .lp-shot img{display:block; width:100%; height:auto;}
+  .lp-shot span{position:absolute; left:14px; bottom:14px; display:inline-flex; gap:6px; align-items:center; background:rgba(255,255,255,.95); color:var(--text); font-weight:700; font-size:13px; padding:7px 12px; border-radius:100px;}
+  .lp-shot span svg{width:13px; height:13px;}
+  .lp-body{padding-top:20px;}
+  .lp-block{padding:56px 0 8px;}
+  .lp-block h2,.lp-final h2{font-size:clamp(24px,3vw,32px); font-weight:700; margin-bottom:10px;}
+  .lp-lead{color:var(--text-2); margin-bottom:20px;}
+  .lp-gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .lp-thumb{border:1px solid var(--border); background:var(--surface); border-radius:14px; padding:0; overflow:hidden; text-align:left; cursor:zoom-in; box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease;}
+  .lp-thumb:hover{transform:translateY(-3px); box-shadow:0 14px 32px rgba(37,99,235,.14);}
+  .lp-thumb img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;}
+  .lp-thumb span{display:block; padding:10px 12px 12px; font-size:13.5px; color:var(--text-2);}
+  .lp-two{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .lp-check{display:grid; gap:12px; margin-top:16px;}
+  .lp-check li{display:flex; gap:10px; align-items:flex-start; font-size:15px; color:var(--text-2);}
+  .lp-check svg{width:18px; height:18px; color:var(--blue-600); flex:none; margin-top:2px;}
+  .lp-who{display:grid; gap:10px; margin-top:16px;}
+  .lp-who div{background:var(--surface-2); border-radius:12px; padding:14px 16px; border-left:4px solid var(--orange-600);}
+  .lp-who b{display:block; font-size:15.5px;}
+  .lp-who span{font-size:14px; color:var(--text-2);}
+  .lp-recu{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:18px;}
+  .lp-recu-item{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px 18px; box-shadow:var(--shadow-sm);}
+  .lp-ico{width:44px; height:44px; border-radius:12px; background:var(--blue-100); display:flex; align-items:center; justify-content:center; margin-bottom:12px;}
+  .lp-ico svg{width:22px; height:22px; color:var(--blue-600);}
+  .lp-recu-item:nth-child(2) .lp-ico{background:var(--orange-100);} .lp-recu-item:nth-child(2) .lp-ico svg{color:var(--orange-ink);}
+  .lp-recu-item:nth-child(3) .lp-ico{background:var(--green-100);} .lp-recu-item:nth-child(3) .lp-ico svg{color:var(--green-600);}
+  .lp-recu-item:nth-child(4) .lp-ico{background:var(--violet-100);} .lp-recu-item:nth-child(4) .lp-ico svg{color:var(--violet-600);}
+  .lp-recu-item b{display:block; font-size:16px; margin-bottom:4px;}
+  .lp-recu-item span{font-size:14px; color:var(--text-2);}
+  .lp-steps{list-style:none; counter-reset:etape; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 0; padding:0;}
+  .lp-steps li{counter-increment:etape; position:relative; background:var(--surface-2); border-radius:16px; padding:22px 18px 18px 64px;}
+  .lp-steps li::before{content:counter(etape); position:absolute; left:18px; top:20px; width:32px; height:32px; border-radius:50%; background:#F97316; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .lp-steps b{display:block; font-size:15.5px;}
+  .lp-steps span{font-size:14px; color:var(--text-2);}
+  .lp-faq{display:grid; gap:10px; margin-top:18px; max-width:820px;}
+  .lp-faq details{border:1px solid var(--border); border-radius:14px; background:var(--surface); padding:0 18px;}
+  .lp-faq summary{cursor:pointer; font-weight:600; font-size:15.5px; padding:16px 26px 16px 0; list-style:none; position:relative;}
+  .lp-faq summary::-webkit-details-marker{display:none;}
+  .lp-faq summary::after{content:"+"; position:absolute; right:0; top:12px; font-size:22px; color:var(--blue-600);}
+  .lp-faq details[open] summary::after{content:"–";}
+  .lp-faq details p{color:var(--text-2); font-size:15px; padding:0 0 16px;}
+  .lp-final{margin:56px 0 80px; text-align:center; border-radius:var(--radius-lg); padding:40px 24px; background:var(--surface-2); border:1px solid var(--border);}
+  .lp-final > p{color:var(--text-2); max-width:600px; margin:0 auto 20px;}
+  .lp-legal{font-size:13px; color:var(--text-3) !important; margin:16px auto 0 !important;}
+  .lp-legal a,.cgv a{color:var(--blue-600);}
+  .lp-final .btn-ghost-share{color:var(--blue-600);}
+  /* ---------- Conditions de vente ---------- */
+  .cgv{max-width:820px;}
+  .cgv-body{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:28px; box-shadow:var(--shadow-sm);}
+  .cgv-body h3{font-size:17px; margin:22px 0 8px;}
+  .cgv-body h3:first-child{margin-top:0;}
+  .cgv-body p{color:var(--text-2); font-size:15px; line-height:1.65; margin-bottom:8px;}
+  .cgv-date{font-size:13px !important; color:var(--text-3) !important; margin-top:18px;}
+  .footer-cgv{color:#93A2C0;}
+  @media (max-width:980px){
+    .lp-hero-grid{grid-template-columns:1fr; gap:28px;}
+    .lp-recu{grid-template-columns:1fr 1fr;}
+    .lp-two{grid-template-columns:1fr; gap:8px;}
+  }
+  @media (max-width:760px){
+    .lp-hero{padding:calc(var(--nav-h) + 22px) 0 40px;}
+    .lp-sub{font-size:16px;}
+    .lp-actions .btn{flex:1 1 100%;}
+    .lp-block{padding-top:40px;}
+    .lp-gallery{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:18px; gap:10px; margin:0 -18px; padding:0 18px 6px; scrollbar-width:none;}
+    .lp-gallery::-webkit-scrollbar{display:none;}
+    .lp-thumb{flex:0 0 78%; scroll-snap-align:start;}
+    .lp-thumb span{font-size:13px; padding:8px 10px 10px;}
+    .lp-lead::after{content:" Faites glisser pour voir les autres.";}
+    .lp-recu{grid-template-columns:1fr; gap:10px;}
+    .lp-recu-item{display:grid; grid-template-columns:40px 1fr; column-gap:12px; padding:14px;}
+    .lp-recu-item .lp-ico{grid-row:1 / span 2; width:40px; height:40px; margin:0;}
+    .lp-recu-item b{font-size:15px; margin-bottom:2px;}
+    .lp-two > div + div{margin-top:28px;}
+    .lp-who div{padding:12px 14px;}
+    .lp-steps li{padding:16px 14px 16px 58px;}
+    .lp-steps li::before{left:14px; top:16px;}
+    .lp-steps{grid-template-columns:1fr; gap:10px;}
+    .lp-final{margin:40px 0 56px; padding:28px 16px;}
+    .cgv-body{padding:20px 16px;}
+  }
 </style>
 
 </head>
@@ -906,7 +1023,7 @@
       <p>Des portables solides pour le bureau, les études ou la maison. Vous voyez le stock et les caractéristiques avant de commander.</p>
       <span class="feature-more">Voir les ordinateurs →</span>
     </a>
-    <a class="feature-card" href="#logiciels">
+    <a class="feature-card" href="#logiciel-rh">
       <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3.3"/><path d="M2.5 20c0-3.3 2.7-5.8 6-5.8s6 2.5 6 5.8"/><circle cx="17" cy="8.5" r="2.5"/><path d="M15.8 14.3c2.6.3 4.7 2.5 4.7 5.4"/></svg></div>
       <h3>Gestion RH &amp; Paie</h3>
       <p>Fiches du personnel, contrats, congés, heures sup et bulletins de paie : tout est calculé pour vous, dans un classeur Excel facile à prendre en main.</p>
@@ -993,8 +1110,8 @@
   <div class="container">
       <div class="section-head">
         <p class="eyebrow">Logiciels de gestion</p>
-        <h2>Deux logiciels pour gagner du temps chaque mois</h2>
-        <p>Conçus à Bamako, selon les règles et les habitudes des entreprises maliennes. Ils fonctionnent sous Excel : pas d'abonnement, pas besoin d'internet pour travailler.</p>
+        <h2>Nos logiciels pour gagner du temps chaque mois</h2>
+        <p>Conçus à Bamako, selon les règles et les habitudes des entreprises maliennes. Choisissez celui qui correspond à votre façon de travailler.</p>
       </div>
       <div class="software-grid" id="softwareGrid"></div>
   </div>
@@ -1093,6 +1210,152 @@
   </div>
 </section>
 
+<!-- ============ PAGE DE VENTE : LOGICIEL RH & PAIE ============ -->
+<section class="page lp" data-page="logiciel-rh">
+  <div class="lp-hero">
+    <div class="container lp-hero-grid">
+      <div>
+        <a class="lp-back" href="#logiciels">← Tous nos logiciels</a>
+        <p class="eyebrow lp-eyebrow">Logiciel RH &amp; Paie · sous Excel</p>
+        <h1>Votre paie faite en quelques clics, chaque mois</h1>
+        <p class="lp-sub">Fiches du personnel, bulletins, heures sup, attestations et tableau de bord dans un seul classeur Excel, conçu à Bamako pour les entreprises maliennes.</p>
+        <div class="lp-price"><b>150 000 FCFA</b><span>Paiement unique · Orange Money · sans abonnement</span></div>
+        <div class="lp-actions"><button type="button" class="btn btn-om" data-acheter>Acheter — 150 000 FCFA</button><button type="button" class="btn btn-outline" data-demo="rh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg> Voir la démo (6 min)</button><button type="button" class="btn btn-ghost-share" data-partager="logiciel-rh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Partager</button></div>
+      </div>
+      <button type="button" class="lp-shot" data-apercu="0" aria-label="Agrandir la capture du logiciel">
+        <img src="img/apercu/rh-4.jpg" alt="Bulletin de paie dans le logiciel RH &amp; Paie" width="1280" height="720">
+        <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg> Aperçu gratuit</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container lp-body">
+    <section class="lp-block">
+      <p class="eyebrow">Aperçu gratuit</p>
+      <h2>Voyez le logiciel avant d'acheter</h2>
+      <p class="lp-lead">Des captures du logiciel en action. Touchez une image pour l'agrandir.</p>
+      <div class="lp-gallery">
+        <button type="button" class="lp-thumb" data-apercu="0"><img loading="lazy" src="img/apercu/rh-1-mini.jpg" alt="Le menu d'accueil : quatre grandes entrées." width="480" height="270"><span>Le menu d'accueil : quatre grandes entrées.</span></button>
+        <button type="button" class="lp-thumb" data-apercu="1"><img loading="lazy" src="img/apercu/rh-2-mini.jpg" alt="La fiche d'un salarié se remplit case par case." width="480" height="270"><span>La fiche d'un salarié se remplit case par case.</span></button>
+        <button type="button" class="lp-thumb" data-apercu="2"><img loading="lazy" src="img/apercu/rh-3-mini.jpg" alt="Calcul à l'envers : le net négocié donne le brut, INPS, AMO et ITS compris." width="480" height="270"><span>Calcul à l'envers : le net négocié donne le brut, INPS, AMO et ITS compris.</span></button>
+        <button type="button" class="lp-thumb" data-apercu="3"><img loading="lazy" src="img/apercu/rh-4-mini.jpg" alt="Le bulletin de paie, prêt à imprimer ou en PDF." width="480" height="270"><span>Le bulletin de paie, prêt à imprimer ou en PDF.</span></button>
+        <button type="button" class="lp-thumb" data-apercu="4"><img loading="lazy" src="img/apercu/rh-5-mini.jpg" alt="Le certificat de travail se rédige tout seul." width="480" height="270"><span>Le certificat de travail se rédige tout seul.</span></button>
+        <button type="button" class="lp-thumb" data-apercu="5"><img loading="lazy" src="img/apercu/rh-6-mini.jpg" alt="Le tableau de bord : effectifs, turnover, masse salariale." width="480" height="270"><span>Le tableau de bord : effectifs, turnover, masse salariale.</span></button>
+      </div>
+    </section>
+
+    <section class="lp-block lp-two">
+      <div>
+        <p class="eyebrow">Ce que fait le logiciel</p>
+        <h2>Tout le cycle de paie, du recrutement au départ</h2>
+        <ul class="lp-check">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Une fiche par salarié : état civil, contrat, banque, sécurité sociale</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Paie calculée automatiquement, bulletins prêts à imprimer ou en PDF</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Heures supplémentaires et majorations calculées pour vous</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Retrouver le brut à partir d'un net négocié, INPS, AMO et ITS compris</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Congés, absences et départs suivis au même endroit</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Attestations et certificats de travail générés en un clic</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tableau de bord : effectifs, masse salariale, ancienneté, turnover</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Pour qui ?</p>
+        <h2>Pensé pour les structures maliennes</h2>
+        <div class="lp-who">
+          <div><b>Les PME et commerces</b><span>qui font la paie à la main ou dans un tableur bricolé.</span></div>
+          <div><b>Les responsables RH et comptables</b><span>qui veulent des bulletins justes, sans tout recalculer chaque mois.</span></div>
+          <div><b>Les ONG et associations</b><span>qui doivent produire des documents RH propres et à jour.</span></div>
+          <div><b>Les écoles et établissements privés</b><span>avec des enseignants en CDI, CDD ou vacataires.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-block">
+      <p class="eyebrow">Ce que vous recevez</p>
+      <h2>Pour 150 000 FCFA, une seule fois</h2>
+      <div class="lp-recu">
+        <div class="lp-recu-item"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><b>Le classeur Excel</b><span>À télécharger dès que votre paiement est vérifié, avec votre code personnel.</span></div>
+        <div class="lp-recu-item"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><b>Pour toute votre entreprise</b><span>Installez-le sur autant d'ordinateurs que nécessaire dans votre entreprise.</span></div>
+        <div class="lp-recu-item"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></div><b>3 mois d'assistance gratuite</b><span>Une question, un souci ? On vous répond sur WhatsApp ou au téléphone, et on corrige à distance.</span></div>
+        <div class="lp-recu-item"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></div><b>La vidéo de prise en main</b><span>Six minutes pour voir le logiciel du premier salarié jusqu'au bulletin.</span></div>
+      </div>
+    </section>
+
+    <section class="lp-block">
+      <p class="eyebrow">Comment acheter ?</p>
+      <h2>Trois étapes, depuis votre téléphone</h2>
+      <ol class="lp-steps">
+        <li><b>Payez 150 000 FCFA par Orange Money</b><span>au 72 21 02 16, avec un transfert classique.</span></li>
+        <li><b>Envoyez votre commande sur le site</b><span>avec la référence du SMS d'Orange Money.</span></li>
+        <li><b>Téléchargez le logiciel</b><span>avec le code qui s'affiche dès que le paiement est vérifié.</span></li>
+      </ol>
+    </section>
+
+    <section class="lp-block">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2>Vous vous posez sûrement ces questions</h2>
+      <div class="lp-faq">
+        <details><summary>Faut-il une connexion internet ?</summary><p>Non, pas pour travailler : le classeur fonctionne dans Excel, sur votre ordinateur. Internet sert seulement à l'achat et au téléchargement.</p></details>
+        <details><summary>De quoi ai-je besoin pour l'utiliser ?</summary><p>De Microsoft Excel sur un ordinateur Windows, avec les macros activées. Si vous n'êtes pas sûr de votre version, écrivez-nous avant d'acheter, on vérifie avec vous.</p></details>
+        <details><summary>Sur combien d'ordinateurs puis-je l'installer ?</summary><p>Sur tous ceux de votre entreprise, sans limite. La licence est valable pour une seule entreprise : il est interdit de revendre ou de diffuser le fichier.</p></details>
+        <details><summary>En combien de temps je le reçois ?</summary><p>Dès que nous avons vérifié votre paiement Orange Money, en général en quelques minutes pendant les heures de bureau. Votre code s'affiche à l'écran et vous arrive sur WhatsApp.</p></details>
+        <details><summary>Et si j'ai un problème après l'achat ?</summary><p>Vous avez 3 mois d'assistance gratuite : on répond à vos questions et on corrige le classeur à distance si besoin.</p></details>
+        <details><summary>Puis-je être remboursé ?</summary><p>Non : comme il s'agit d'un fichier téléchargé, l'achat n'est pas remboursable. C'est pourquoi la vidéo et l'aperçu sont gratuits : regardez-les et posez-nous vos questions avant d'acheter.</p></details>
+        <details><summary>Pouvez-vous l'installer et former mon équipe ?</summary><p>Oui, sur place à Bamako ou à distance. Demandez-nous le tarif sur WhatsApp.</p></details>
+        <details><summary>Quelle différence avec BAARA RH ?</summary><p>BAARA RH s'utilise en ligne et sert au suivi et à l'évaluation du personnel ; il est installé sur devis. Le classeur RH & Paie se concentre sur la paie et les documents RH, sous Excel, à prix fixe.</p></details>
+      </div>
+    </section>
+
+    <section class="lp-final">
+      <h2>Prêt à simplifier votre paie ?</h2>
+      <p>150 000 FCFA, une seule fois, pour toute votre entreprise. Une question avant ? Écrivez-nous sur WhatsApp au 69 17 93 70.</p>
+      <div class="lp-actions center"><button type="button" class="btn btn-om" data-acheter>Acheter — 150 000 FCFA</button><button type="button" class="btn btn-outline" data-demo="rh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg> Voir la démo (6 min)</button><button type="button" class="btn btn-ghost-share" data-partager="logiciel-rh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Partager</button></div>
+      <p class="lp-legal">En achetant, vous acceptez nos <a href="#conditions">conditions de vente</a>.</p>
+    </section>
+  </div>
+</section>
+
+<!-- ============ CONDITIONS DE VENTE ============ -->
+<section class="section page" data-page="conditions">
+  <div class="container cgv">
+    <div class="section-head">
+      <p class="eyebrow">Informations légales</p>
+      <h2>Conditions générales de vente</h2>
+      <p>Ces conditions s'appliquent aux achats faits auprès d'ABA-GROUP, sur ce site, sur WhatsApp ou en magasin.</p>
+    </div>
+    <div class="cgv-body">
+      <h3>1. Qui sommes-nous</h3>
+      <p>ABA-GROUP, Bamako (Mali). Téléphone et WhatsApp : 69 17 93 70. E-mail : abagroupmali@gmail.com.</p>
+
+      <h3>2. Produits et prix</h3>
+      <p>Les prix sont indiqués en francs CFA (FCFA). Le logiciel de gestion RH &amp; Paie est vendu 150 000 FCFA, en paiement unique. Le prix des ordinateurs est celui affiché sur la fiche, ou celui que nous vous confirmons sur WhatsApp quand il est « à définir ». BAARA RH est vendu sur devis.</p>
+
+      <h3>3. Paiement</h3>
+      <p>Vous payez par Orange Money au 72 21 02 16, ou en espèces à la livraison ou en magasin. Pour un paiement Orange Money, la commande est confirmée une fois que nous avons vérifié la réception du montant exact.</p>
+
+      <h3>4. Livraison</h3>
+      <p><b>Logiciel RH &amp; Paie :</b> dès que le paiement est vérifié, un code de téléchargement personnel s'affiche sur le site et vous est envoyé sur WhatsApp. Il vous permet de télécharger le logiciel depuis la page « Mon téléchargement ».</p>
+      <p><b>Ordinateurs :</b> livraison à Bamako ou retrait en magasin, selon ce qui est convenu avec vous à la commande.</p>
+
+      <h3>5. Licence d'utilisation du logiciel RH &amp; Paie</h3>
+      <p>L'achat vous donne le droit d'utiliser le logiciel dans une seule entreprise, sur autant d'ordinateurs que nécessaire au sein de cette entreprise. Il est interdit de revendre, de louer, de partager ou de diffuser le fichier ou votre code de téléchargement à des tiers. En cas d'abus, ABA-GROUP peut désactiver le code.</p>
+
+      <h3>6. Assistance</h3>
+      <p>Le logiciel RH &amp; Paie comprend 3 mois d'assistance gratuite à partir de la date d'achat : réponses à vos questions et corrections à distance, par WhatsApp ou par téléphone. L'installation et la formation sur place sont proposées en supplément, sur devis.</p>
+
+      <h3>7. Remboursement</h3>
+      <p>Le logiciel étant un fichier numérique livré par téléchargement, son achat n'est pas remboursable. Avant d'acheter, vous pouvez regarder gratuitement la vidéo de démonstration et l'aperçu, et nous poser vos questions. Si le logiciel ne fonctionne pas comme présenté, nous nous engageons à corriger le problème pendant la période d'assistance.</p>
+
+      <h3>8. Vos données</h3>
+      <p>Les informations de votre commande (nom, numéros de téléphone, référence Orange Money, e-mail) servent uniquement à vérifier votre paiement, à vous livrer et à vous assister. Elles ne sont ni vendues ni transmises à des tiers. Pour les consulter ou les faire supprimer, écrivez-nous.</p>
+
+      <h3>9. Contact</h3>
+      <p>Pour toute question sur une commande : WhatsApp ou téléphone au 69 17 93 70, ou abagroupmali@gmail.com.</p>
+      <p class="cgv-date">Dernière mise à jour : décembre 2026.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MON TÉLÉCHARGEMENT ============ -->
 <section class="section page" data-page="telechargement">
   <div class="container dl-container">
@@ -1151,6 +1414,7 @@
           <li><a href="#apropos">À propos</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="#telechargement">Mon téléchargement</a></li>
+          <li><a href="#conditions">Conditions de vente</a></li>
         </ul>
       </div>
       <div>
@@ -1163,7 +1427,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 ABA-GROUP – Tous droits réservés.</span>
+      <span>© 2026 ABA-GROUP – Tous droits réservés. · <a class="footer-cgv" href="#conditions">Conditions de vente</a></span>
       <button type="button" id="adminOpenBtn">Administration</button>
     </div>
   </div>
@@ -1236,6 +1500,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3C7 7.2 6.4 7.8 6.4 9c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3C8.5 21.5 10.2 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 14.9 3.6 13.5 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.2-8.4 8.2z"/></svg>
             Commander sur WhatsApp
           </a>
+          <button type="button" class="btn btn-outline btn-block" id="pdShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Partager ce PC</button>
           <a class="btn btn-outline btn-block" id="pdCall" href="tel:+22369179370">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
             Appeler ABA-GROUP
@@ -1492,8 +1757,18 @@
 
   var BASE_SOFTWARE = [
     {
+      id: "baara-rh",
+      name: "BAARA RH 1.1",
+      tag: "En ligne · Sur devis",
+      intro: "Le suivi et l'évaluation de votre personnel, accessibles en ligne avec l'adresse propre à votre entreprise.",
+      features: ["Dossiers du personnel au même endroit","Pointage des présences","Suivi des congés et des absences","Évaluation du personnel","Accès en ligne sécurisé, à l'adresse de votre entreprise","Installé et paramétré chez vous par ABA-GROUP"],
+      waMessage: "Bonjour ABA-GROUP, je souhaite une démonstration de BAARA RH 1.1 pour mon entreprise."
+    },
+    {
       id: "rh-paie",
       name: "Logiciel de gestion RH & Paie",
+      tag: "Sous Excel · 150 000 FCFA",
+      intro: "La paie de vos salariés calculée en quelques clics, dans un classeur Excel qui fonctionne sans internet.",
       features: ["Une fiche par salarié : état civil, contrat, banque, sécurité sociale","Paie calculée automatiquement, bulletins prêts à imprimer","Heures supplémentaires et majorations calculées pour vous","Retrouver le brut à partir d'un net négocié","Congés, absences et départs suivis au même endroit","Attestations et certificats de travail générés en un clic","Tableau de bord : effectifs, masse salariale, ancienneté"],
       waMessage: "Bonjour ABA-GROUP, le logiciel RH & Paie m'intéresse. Pouvez-vous me le présenter ?"
     },
@@ -1986,17 +2261,20 @@
       card.innerHTML =
         '<div class="software-head">'+
           '<div class="software-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>'+
-          '<h3>'+s.name+'</h3>'+
+          '<div><h3>'+s.name+'</h3>'+(s.tag ? '<span class="soft-tag">'+s.tag+'</span>' : '')+'</div>'+
         '</div>'+
+        (s.intro ? '<p class="soft-intro">'+s.intro+'</p>' : '')+
         '<ul class="software-list">'+
           s.features.map(function(f){ return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'+f+'</li>'; }).join("")+
         '</ul>'+
         (s.id === "rh-paie" ? '<button type="button" class="btn btn-primary btn-block demo-btn" data-demo="rh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Voir la vidéo de démonstration <span class="demo-len">6 min</span></button>' : '')+
+        (s.id === "baara-rh" ? '<div class="soft-buy soft-devis"><div class="soft-price"><span>Prix</span><b>Sur devis</b><small>Selon le nombre de salariés et les modules. On vous le présente d\'abord.</small></div><a class="btn btn-primary" target="_blank" rel="noopener" href="'+waLink(s.waMessage)+'">Demander une démonstration</a></div>' : '')+
+        (s.id === VENTE.id ? '<a class="soft-more" href="#logiciel-rh">Tout savoir sur ce logiciel : aperçu, questions fréquentes →</a>' : '')+
         (s.id === VENTE.id ? '<div class="soft-buy"><div class="soft-price"><span>Prix</span><b>'+fcfa(VENTE.prix)+'</b><small>Paiement Orange Money · téléchargement immédiat après validation</small></div><button type="button" class="btn btn-om" data-acheter>Acheter et télécharger</button></div>' : '')+
-        '<div class="software-actions">'+
+        (s.id === "baara-rh" ? '' : '<div class="software-actions">'+
           '<a class="btn btn-outline" href="'+waLink(s.waMessage)+'" target="_blank" rel="noopener">Demander une présentation</a>'+
           '<a class="btn btn-whatsapp" href="'+waLink(s.waMessage)+'" target="_blank" rel="noopener">Poser une question</a>'+
-        '</div>';
+        '</div>');
       wrap.appendChild(card);
     });
   }
@@ -2081,6 +2359,20 @@
   function numCmd(id){ return String(id || "").slice(0, 6).toUpperCase(); }
   function quand(ts){ try{ var d = ts && ts.toDate ? ts.toDate() : null; return d ? d.toLocaleDateString("fr-FR") + " " + d.toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}) : "à l'instant"; }catch(e){ return ""; } }
   function telWa(t){ var d = String(t || "").replace(/\D/g, ""); if(d.length === 8) d = "223" + d; if(d.indexOf("00") === 0) d = d.slice(2); return d; }
+  /* Partage : menu du téléphone si disponible, sinon WhatsApp ; « Lien copié » en secours */
+  function partager(url, texte, btn){
+    var t = texte + " " + url;
+    if(navigator.share){ navigator.share({title: "ABA-GROUP", text: texte, url: url}).catch(function(){}); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
+    try{ navigator.clipboard.writeText(url); if(btn){ var old = btn.innerHTML; btn.textContent = "Lien copié ✓"; setTimeout(function(){ btn.innerHTML = old; }, 1800); } }catch(e){}
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-partager]");
+    if(b){ e.preventDefault(); partager(SITE_URL + "#" + b.getAttribute("data-partager"), "Le logiciel RH & Paie d'ABA-GROUP : la paie sous Excel, 150 000 FCFA. Vidéo et aperçu gratuits ici :", b); }
+    var a = e.target.closest && e.target.closest("[data-apercu]");
+    if(a){ e.preventDefault(); openLightbox(APERCU_PHOTOS, Number(a.getAttribute("data-apercu")) || 0); }
+  });
+  var APERCU_PHOTOS = [1,2,3,4,5,6].map(function(n){ return "img/apercu/rh-" + n + ".jpg"; });
   function lienClient(code){ return SITE_URL + "#telechargement?code=" + encodeURIComponent(code); }
   function mesCommandes(){ try{ return JSON.parse(localStorage.getItem(LS_CMD)) || []; }catch(e){ return []; } }
   function memoriser(id){ var l = mesCommandes().filter(function(x){ return x !== id; }); l.unshift(id); try{ localStorage.setItem(LS_CMD, JSON.stringify(l.slice(0, 10))); }catch(e){} }
@@ -2160,6 +2452,7 @@
         '<div class="field full"><label for="acMail">E-mail (facultatif)</label><input id="acMail" type="email" maxlength="80" autocomplete="email"></div>'+
         '<p class="dl-msg err" id="acErr" hidden></p>'+
         '<button type="submit" class="btn btn-om btn-block" id="acGo">J\'ai payé — envoyer ma commande</button>'+
+        '<p class="form-note">En envoyant votre commande, vous acceptez nos <a href="#conditions">conditions de vente</a>.</p>'+
         '<p class="form-note">Montant : ' + fcfa(VENTE.prix) + '. C\'est une personne de l\'équipe qui vérifie chaque paiement, en général en quelques minutes pendant les heures de bureau.</p>'+
       '</form>'+
       '<a class="achat-link" href="#telechargement" id="achatDejaCode">J\'ai déjà un code de téléchargement →</a>';
@@ -2228,6 +2521,7 @@
     if(b){ e.preventDefault(); ouvrirAchat(); }
   });
   document.getElementById("achatClose").addEventListener("click", fermerAchat);
+  document.getElementById("achatBody").addEventListener("click", function(e){ var a = e.target.closest("a[href^='#']"); if(a) fermerAchat(); });
   document.getElementById("achatOverlay").addEventListener("click", function(e){ if(e.target === this) fermerAchat(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && document.getElementById("achatOverlay").classList.contains("open")) fermerAchat(); });
 
@@ -2334,6 +2628,14 @@
     }).join("");
 
     document.getElementById("productOverlay").classList.add("open");
+    /* Adresse propre à ce PC, pour pouvoir la partager */
+    if(location.hash !== "#pc/" + p.id){
+      if((location.hash || "").indexOf("#pc/") !== 0) pcRetour = location.hash || "#catalogue";
+      try{ history.replaceState(null, "", "#pc/" + p.id); }catch(e){}
+    }
+    document.getElementById("pdShare").onclick = function(){
+      partager(SITE_URL + "#pc/" + p.id, p.brand + " " + p.model + (fmtPrice(p) ? " à " + fmtPrice(p) : "") + ", disponible chez ABA-GROUP à Bamako :", this);
+    };
     document.body.style.overflow = "hidden";
   }
   function setPdPhoto(i){
@@ -2347,7 +2649,11 @@
   function closeProductModal(){
     document.getElementById("productOverlay").classList.remove("open");
     document.body.style.overflow = "";
+    /* Revenir à l'adresse de la page d'où la fiche a été ouverte */
+    if((location.hash || "").indexOf("#pc/") === 0){ try{ history.replaceState(null, "", pcRetour || "#catalogue"); }catch(e){} }
   }
+  var pcRetour = "#catalogue";
+  window.ouvrirFichePC = function(id){ openProductModal(id); };
   document.getElementById("productClose").addEventListener("click", closeProductModal);
   document.getElementById("productOverlay").addEventListener("click", function(e){ if(e.target===this) closeProductModal(); });
 
@@ -3042,21 +3348,26 @@
     services:  "Services informatiques — ABA-GROUP Mali",
     apropos:   "À propos — ABA-GROUP Mali",
     contact:   "Contact — ABA-GROUP Mali",
-    telechargement: "Mon téléchargement — ABA-GROUP Mali"
+    telechargement: "Mon téléchargement — ABA-GROUP Mali",
+    "logiciel-rh": "Logiciel RH & Paie sous Excel — 150 000 FCFA — ABA-GROUP Mali",
+    conditions: "Conditions de vente — ABA-GROUP Mali"
   };
   var pages = document.querySelectorAll("main > .page");
   function afficher(){
-    var id = (location.hash || "").replace("#", "").split("?")[0];
+    var id = (location.hash || "").replace("#", "").split("?")[0], pc = "";
+    if(id.indexOf("pc/") === 0){ pc = decodeURIComponent(id.slice(3)); id = "catalogue"; }
     if(!TITRES[id]) id = "accueil";
     pages.forEach(function(pg){ pg.classList.toggle("active", pg.getAttribute("data-page") === id); });
     document.querySelectorAll("[data-page-link]").forEach(function(a){
-      var on = a.getAttribute("data-page-link") === id;
+      var lien = a.getAttribute("data-page-link"), on = lien === id || (lien === "logiciels" && id === "logiciel-rh");
       a.classList.toggle("active", on);
       if(on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = TITRES[id];
     var menu = document.getElementById("mobileMenu");
     if(menu) menu.classList.remove("open");
+    if(pc){ setTimeout(function(){ if(window.ouvrirFichePC) window.ouvrirFichePC(pc); }, 60); return; }
+    if(document.getElementById("productOverlay").classList.contains("open")) return;
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", afficher);
