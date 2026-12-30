@@ -1066,7 +1066,7 @@
     </a>
     <a class="feature-card" href="#logiciels">
       <div class="feature-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6M16 13h1"/></svg></div>
-      <h3>BAARA RH 1.1</h3>
+      <h3>BAARA RH 1.3</h3>
       <p>Le suivi et l'évaluation de votre personnel, en ligne : pointage, congés, absences, à l'adresse propre à votre entreprise.</p>
       <span class="feature-more">Demander une démonstration →</span>
     </a>
@@ -1363,7 +1363,7 @@
       <p>ABA-GROUP, Bamako (Mali). Téléphone et WhatsApp : 69 17 93 70. E-mail : abagroupmali@gmail.com.</p>
 
       <h3>2. Produits et prix</h3>
-      <p>Les prix sont indiqués en francs CFA (FCFA). Le logiciel de gestion RH &amp; Paie est vendu 150 000 FCFA, en paiement unique. Le prix des ordinateurs est celui affiché sur la fiche, ou celui que nous vous confirmons sur WhatsApp quand il est « à définir ». BAARA RH 1.1 est vendu 200 000 FCFA, plus un abonnement annuel de 10 000 FCFA pour continuer à l'utiliser en ligne.</p>
+      <p>Les prix sont indiqués en francs CFA (FCFA). Le logiciel de gestion RH &amp; Paie est vendu 150 000 FCFA, en paiement unique. Le prix des ordinateurs est celui affiché sur la fiche, ou celui que nous vous confirmons sur WhatsApp quand il est « à définir ». BAARA RH 1.3 est vendu 200 000 FCFA, plus un abonnement annuel de 10 000 FCFA pour continuer à l'utiliser en ligne.</p>
 
       <h3>3. Paiement</h3>
       <p>Vous payez par Orange Money au 72 21 02 16, ou en espèces à la livraison ou en magasin. Pour un paiement Orange Money, la commande est confirmée une fois que nous avons vérifié la réception du montant exact.</p>
@@ -1645,7 +1645,7 @@
           <summary>+ Créer un accès pour un client qui a déjà payé</summary>
           <p class="form-note">Pour un paiement reçu en main propre ou par virement. Le client recevra un code pour télécharger le logiciel.</p>
           <form id="accesForm" class="admin-form">
-            <div class="field"><label>Logiciel</label><select name="logiciel"><option value="baara-rh">BAARA RH 1.1</option><option value="rh-paie">RH &amp; Paie (Excel)</option></select></div>
+            <div class="field"><label>Logiciel</label><select name="logiciel"><option value="baara-rh">BAARA RH 1.3</option><option value="rh-paie">RH &amp; Paie (Excel)</option></select></div>
             <div class="field"><label>Montant payé (FCFA)</label><input name="prix" type="number" min="0" required></div>
             <div class="field"><label>Nom du client ou de l'entreprise</label><input name="nom" required maxlength="80"></div>
             <div class="field"><label>WhatsApp du client</label><input name="telephone" type="tel" required maxlength="20"></div>
@@ -1661,7 +1661,7 @@
         <p class="fichier-label">Déposer ou supprimer le fichier de :</p>
         <div class="cmd-filtres" id="fichierChoix">
           <button type="button" class="chip on" data-log="rh-paie">RH &amp; Paie (Excel)</button>
-          <button type="button" class="chip" data-log="baara-rh">BAARA RH 1.1</button>
+          <button type="button" class="chip" data-log="baara-rh">BAARA RH 1.3</button>
         </div>
         <div class="field full"><label for="fichierInput" id="fichierInputLabel">Nouveau fichier pour RH &amp; Paie (Excel)</label>
           <input id="fichierInput" type="file" accept=".xlsm,.xlsx,.xls,.zip,.rar,.exe"></div>
@@ -1811,11 +1811,11 @@
   var BASE_SOFTWARE = [
     {
       id: "baara-rh",
-      name: "BAARA RH 1.1",
+      name: "BAARA RH 1.3",
       tag: "En ligne · 200 000 FCFA",
       intro: "Le suivi de votre personnel, en ligne, à l'adresse de votre entreprise.",
       features: ["Dossiers du personnel","Pointage des présences","Congés et absences","Évaluation du personnel"],
-      waMessage: "Bonjour ABA-GROUP, je souhaite une démonstration de BAARA RH 1.1 pour mon entreprise."
+      waMessage: "Bonjour ABA-GROUP, je souhaite une démonstration de BAARA RH 1.3 pour mon entreprise."
     },
     {
       id: "rh-paie",
@@ -2409,7 +2409,7 @@
   var VENTE = { id: "rh-paie", nom: "Logiciel de gestion RH & Paie", prix: 150000, om: "72 21 02 16" };
   var PRODUITS = {
     "rh-paie":  { id: "rh-paie",  nom: "Logiciel de gestion RH & Paie", prix: 150000, om: VENTE.om },
-    "baara-rh": { id: "baara-rh", nom: "BAARA RH 1.1", prix: 200000, abo: 10000, om: VENTE.om }
+    "baara-rh": { id: "baara-rh", nom: "BAARA RH 1.3", prix: 200000, abo: 10000, om: VENTE.om }
   };
   var ACHAT = PRODUITS["rh-paie"];
   var MORCEAU = 700000;               /* caractères base64 par document (< 1 Mo) */
@@ -3220,7 +3220,7 @@
 
   /* ---------- Administration : commandes et fichier du logiciel ---------- */
   var admSuivi = null, admCmds = [], admFiltre = "en_attente", fichierLog = "rh-paie";
-  var LOGICIELS = { "rh-paie": "RH & Paie (Excel)", "baara-rh": "BAARA RH 1.1" };
+  var LOGICIELS = { "rh-paie": "RH & Paie (Excel)", "baara-rh": "BAARA RH 1.3" };
   function nomLog(id){ return LOGICIELS[id || VENTE.id] || id; }
   function admActif(){ return !!(fdb() && authReady && firebase.auth().currentUser); }
   function demarrerAdminVente(){
