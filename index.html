@@ -931,6 +931,30 @@
     .lp-final{margin:40px 0 56px; padding:28px 16px;}
     .cgv-body{padding:20px 16px;}
   }
+
+  /* ---------- Cartes logiciels compactes ---------- */
+  .soft-compact{padding:22px 22px 18px;}
+  .soft-compact .software-head{margin-bottom:10px;}
+  .soft-compact .software-ico{width:42px; height:42px;}
+  .soft-compact h3{font-size:18px;}
+  .soft-compact .soft-tag{margin-top:4px;}
+  .soft-compact .soft-intro{margin:0 0 12px; font-size:14.5px;}
+  .soft-chips{display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin:0 0 16px;}
+  .soft-chips li{display:flex; gap:6px; align-items:flex-start; font-size:13.5px; color:var(--text-2); line-height:1.35;}
+  .soft-chips svg{width:14px; height:14px; flex:none; margin-top:2px; color:var(--blue-600);}
+  .software-card:first-child .soft-chips svg{color:var(--violet-600);}
+  .soft-row{display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--surface-2); border-radius:12px; padding:10px 10px 10px 14px; margin-top:auto;}
+  .soft-prix{min-width:0;}
+  .soft-prix b{display:block; font-family:var(--font-display); font-size:18px; line-height:1.2; white-space:nowrap;}
+  .soft-prix small{font-size:12px; color:var(--text-3);}
+  .soft-row .btn{padding:10px 16px; font-size:14px; flex:none;}
+  .soft-links{display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin-top:12px; font-size:13.5px;}
+  .soft-links span{color:var(--text-3);}
+  .soft-link{display:inline-flex; align-items:center; gap:5px; background:none; border:0; padding:2px 0; color:var(--blue-600); font-weight:600; font-size:13.5px; text-decoration:none; cursor:pointer;}
+  .soft-link svg{width:12px; height:12px;}
+  .soft-link:hover{text-decoration:underline;}
+  @media (min-width:900px){ .software-grid{grid-template-columns:repeat(2,minmax(0,420px)); justify-content:start;} }
+  @media (max-width:380px){ .soft-chips{grid-template-columns:1fr;} }
 </style>
 
 </head>
@@ -1760,16 +1784,16 @@
       id: "baara-rh",
       name: "BAARA RH 1.1",
       tag: "En ligne · Sur devis",
-      intro: "Le suivi et l'évaluation de votre personnel, accessibles en ligne avec l'adresse propre à votre entreprise.",
-      features: ["Dossiers du personnel au même endroit","Pointage des présences","Suivi des congés et des absences","Évaluation du personnel","Accès en ligne sécurisé, à l'adresse de votre entreprise","Installé et paramétré chez vous par ABA-GROUP"],
+      intro: "Le suivi de votre personnel, en ligne, à l'adresse de votre entreprise.",
+      features: ["Dossiers du personnel","Pointage des présences","Congés et absences","Évaluation du personnel"],
       waMessage: "Bonjour ABA-GROUP, je souhaite une démonstration de BAARA RH 1.1 pour mon entreprise."
     },
     {
       id: "rh-paie",
       name: "Logiciel de gestion RH & Paie",
       tag: "Sous Excel · 150 000 FCFA",
-      intro: "La paie de vos salariés calculée en quelques clics, dans un classeur Excel qui fonctionne sans internet.",
-      features: ["Une fiche par salarié : état civil, contrat, banque, sécurité sociale","Paie calculée automatiquement, bulletins prêts à imprimer","Heures supplémentaires et majorations calculées pour vous","Retrouver le brut à partir d'un net négocié","Congés, absences et départs suivis au même endroit","Attestations et certificats de travail générés en un clic","Tableau de bord : effectifs, masse salariale, ancienneté"],
+      intro: "Votre paie calculée en quelques clics, dans Excel, sans internet.",
+      features: ["Fiches du personnel","Bulletins automatiques","Heures sup et net négocié","Attestations et tableau de bord"],
       waMessage: "Bonjour ABA-GROUP, le logiciel RH & Paie m'intéresse. Pouvez-vous me le présenter ?"
     },
   ];
@@ -2250,25 +2274,33 @@
   function renderSoftware(){
     var wrap = document.getElementById("softwareGrid");
     wrap.innerHTML = "";
+    var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+    var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
     effectiveSoftware().forEach(function(s){
-      var card = el("div","software-card");
+      var card = el("div","software-card soft-compact");
+      var prix, action, liens = [];
+      if(s.id === VENTE.id){
+        prix = '<b>' + fcfa(VENTE.prix) + '</b><small>Orange Money, une fois</small>';
+        action = '<button type="button" class="btn btn-om" data-acheter>Acheter</button>';
+        liens.push('<button type="button" class="soft-link" data-demo="rh">' + PLAY + 'Démo vidéo (6 min)</button>');
+        liens.push('<a class="soft-link" href="#logiciel-rh">Tout savoir →</a>');
+      } else if(s.id === "baara-rh"){
+        prix = '<b>Sur devis</b><small>Selon l'effectif</small>';
+        action = '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Demander une démo</a>';
+      } else {
+        prix = '';
+        action = '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Nous contacter</a>';
+      }
+      liens.push('<a class="soft-link" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Question ? WhatsApp</a>');
       card.innerHTML =
         '<div class="software-head">'+
           '<div class="software-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>'+
-          '<div><h3>'+s.name+'</h3>'+(s.tag ? '<span class="soft-tag">'+s.tag+'</span>' : '')+'</div>'+
+          '<div><h3>' + s.name + '</h3>' + (s.tag ? '<span class="soft-tag">' + s.tag + '</span>' : '') + '</div>'+
         '</div>'+
-        (s.intro ? '<p class="soft-intro">'+s.intro+'</p>' : '')+
-        '<ul class="software-list">'+
-          s.features.map(function(f){ return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'+f+'</li>'; }).join("")+
-        '</ul>'+
-        (s.id === "rh-paie" ? '<button type="button" class="btn btn-primary btn-block demo-btn" data-demo="rh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Voir la vidéo de démonstration <span class="demo-len">6 min</span></button>' : '')+
-        (s.id === "baara-rh" ? '<div class="soft-buy soft-devis"><div class="soft-price"><span>Prix</span><b>Sur devis</b><small>Selon le nombre de salariés et les modules. On vous le présente d\'abord.</small></div><a class="btn btn-primary" target="_blank" rel="noopener" href="'+waLink(s.waMessage)+'">Demander une démonstration</a></div>' : '')+
-        (s.id === VENTE.id ? '<a class="soft-more" href="#logiciel-rh">Tout savoir sur ce logiciel : aperçu, questions fréquentes →</a>' : '')+
-        (s.id === VENTE.id ? '<div class="soft-buy"><div class="soft-price"><span>Prix</span><b>'+fcfa(VENTE.prix)+'</b><small>Paiement Orange Money · téléchargement immédiat après validation</small></div><button type="button" class="btn btn-om" data-acheter>Acheter et télécharger</button></div>' : '')+
-        (s.id === "baara-rh" ? '' : '<div class="software-actions">'+
-          '<a class="btn btn-outline" href="'+waLink(s.waMessage)+'" target="_blank" rel="noopener">Demander une présentation</a>'+
-          '<a class="btn btn-whatsapp" href="'+waLink(s.waMessage)+'" target="_blank" rel="noopener">Poser une question</a>'+
-        '</div>');
+        (s.intro ? '<p class="soft-intro">' + s.intro + '</p>' : '')+
+        '<ul class="soft-chips">' + (s.features || []).slice(0, 6).map(function(f){ return '<li>' + OK + f + '</li>'; }).join("") + '</ul>'+
+        '<div class="soft-row">' + (prix ? '<div class="soft-prix">' + prix + '</div>' : '') + action + '</div>'+
+        '<div class="soft-links">' + liens.join('') + '</div>';
       wrap.appendChild(card);
     });
   }
