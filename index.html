@@ -933,7 +933,8 @@
   }
 
   /* ---------- Cartes logiciels compactes ---------- */
-  .soft-compact{padding:22px 22px 18px;}
+  .soft-compact{padding:22px 22px 18px; align-self:start;}
+  .soft-compact .soft-row{margin-top:0;}
   .soft-compact .software-head{margin-bottom:10px;}
   .soft-compact .software-ico{width:42px; height:42px;}
   .soft-compact h3{font-size:18px;}
@@ -2314,6 +2315,7 @@
       } else if(s.id === "baara-rh"){
         prix = '<b>Sur devis</b><small>Selon l\'effectif</small>';
         action = '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Demander une démo</a>';
+        liens.push('<a class="soft-link" href="#telechargement">Déjà client ? Télécharger →</a>');
       } else {
         prix = '';
         action = '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Nous contacter</a>';
