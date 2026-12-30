@@ -955,6 +955,15 @@
   .soft-link:hover{text-decoration:underline;}
   @media (min-width:900px){ .software-grid{grid-template-columns:repeat(2,minmax(0,420px)); justify-content:start;} }
   @media (max-width:380px){ .soft-chips{grid-template-columns:1fr;} }
+
+  .fichier-label{font-size:13px; font-weight:600; color:var(--text-2); margin:0 0 6px;}
+  .fichier-ligne{display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:6px;}
+  .fichier-ligne span{min-width:140px; color:var(--text-3);}
+  .fichier-ligne em{color:var(--danger); font-style:normal;}
+  .cmd-log{font-size:12.5px; font-weight:600; color:var(--violet-600); margin-top:2px;}
+  .acces-box{border:1px dashed var(--border); border-radius:12px; padding:10px 14px; margin-bottom:14px;}
+  .acces-box summary{cursor:pointer; font-weight:700; color:var(--blue-600); font-size:14px;}
+  .acces-box .admin-form{margin-top:10px; border-top:0; padding-top:0;}
 </style>
 
 </head>
@@ -1630,18 +1639,36 @@
           <button type="button" class="chip" data-f="tout">Toutes</button>
         </div>
         <p class="admin-note" style="margin:0 0 14px;">Avant de valider, vérifiez sur le téléphone 72 21 02 16 que le SMS Orange Money correspond (montant, numéro qui a payé et référence). La validation crée le code du client et lui ouvre le téléchargement.</p>
+        <details class="acces-box" id="accesBox">
+          <summary>+ Créer un accès pour un client qui a déjà payé</summary>
+          <p class="form-note">Pour BAARA RH (sur devis), ou un paiement reçu en main propre. Le client recevra un code pour télécharger le logiciel.</p>
+          <form id="accesForm" class="admin-form">
+            <div class="field"><label>Logiciel</label><select name="logiciel"><option value="baara-rh">BAARA RH 1.1</option><option value="rh-paie">RH &amp; Paie (Excel)</option></select></div>
+            <div class="field"><label>Montant payé (FCFA)</label><input name="prix" type="number" min="0" required></div>
+            <div class="field"><label>Nom du client ou de l'entreprise</label><input name="nom" required maxlength="80"></div>
+            <div class="field"><label>WhatsApp du client</label><input name="telephone" type="tel" required maxlength="20"></div>
+            <div class="field full"><label>Référence du paiement ou note (facultatif)</label><input name="reference" maxlength="60" placeholder="Ex. référence Orange Money, n° de devis, espèces…"></div>
+            <div class="field full"><button type="submit" class="btn btn-primary" id="accesGo">Créer l'accès et le code</button></div>
+          </form>
+          <p class="dl-msg" id="accesMsg" hidden></p>
+        </details>
         <div id="cmdList"></div>
       </div>
       <div class="admin-pane" id="pane-fichier">
         <div id="fichierInfo" class="admin-note" style="margin:0 0 14px;">Chargement…</div>
-        <div class="field full"><label for="fichierInput">Nouveau fichier du logiciel (classeur Excel .xlsm/.xlsx, ou .zip)</label>
+        <p class="fichier-label">Déposer ou supprimer le fichier de :</p>
+        <div class="cmd-filtres" id="fichierChoix">
+          <button type="button" class="chip on" data-log="rh-paie">RH &amp; Paie (Excel)</button>
+          <button type="button" class="chip" data-log="baara-rh">BAARA RH 1.1</button>
+        </div>
+        <div class="field full"><label for="fichierInput" id="fichierInputLabel">Nouveau fichier pour RH &amp; Paie (Excel)</label>
           <input id="fichierInput" type="file" accept=".xlsm,.xlsx,.xls,.zip,.rar,.exe"></div>
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
           <button type="button" class="btn btn-primary" id="fichierEnvoyer">Mettre ce fichier en ligne</button>
           <button type="button" class="btn btn-outline" id="fichierSupprimer" hidden>Supprimer le fichier en ligne</button>
         </div>
         <p class="dl-msg" id="fichierMsg" hidden></p>
-        <p class="form-note" style="margin-top:12px;">Le fichier n'est jamais visible par les visiteurs : chaque client validé reçoit sa propre copie, ouverte par son code. Les clients déjà validés gardent la version qu'ils ont reçue. Taille conseillée : moins de 10 Mo.</p>
+        <p class="form-note" style="margin-top:12px;">Chaque logiciel a son propre fichier : un client reçoit celui du logiciel qu'il a payé. Le fichier n'est jamais visible par les visiteurs : chaque client validé reçoit sa propre copie, ouverte par son code. Les clients déjà validés gardent la version qu'ils ont reçue. Taille conseillée : moins de 10 Mo.</p>
       </div>
       <div class="admin-pane active" id="pane-products">
         <div id="adminProductList"></div>
@@ -3180,7 +3207,9 @@
 
 
   /* ---------- Administration : commandes et fichier du logiciel ---------- */
-  var admSuivi = null, admCmds = [], admFiltre = "en_attente";
+  var admSuivi = null, admCmds = [], admFiltre = "en_attente", fichierLog = "rh-paie";
+  var LOGICIELS = { "rh-paie": "RH & Paie (Excel)", "baara-rh": "BAARA RH 1.1" };
+  function nomLog(id){ return LOGICIELS[id || VENTE.id] || id; }
   function admActif(){ return !!(fdb() && authReady && firebase.auth().currentUser); }
   function demarrerAdminVente(){
     var d = fdb();
@@ -3209,6 +3238,7 @@
       var box = el("div", "cmd-item");
       box.innerHTML =
         '<div class="cmd-top"><b>N° ' + numCmd(c.id) + ' · ' + esc(c.nom) + '</b><em class="st st-' + c.statut + '">' + st + '</em></div>'+
+        '<div class="cmd-log">' + esc(nomLog(c.logiciel)) + (c.manuel ? ' · accès créé par vous' : '') + '</div>'+
         '<div class="cmd-grid">'+
           '<span>Montant<b>' + fcfa(c.prix) + '</b></span>'+
           '<span>Référence OM<b class="mono">' + esc(c.reference) + '</b></span>'+
@@ -3232,7 +3262,7 @@
       if(c.statut === "validee" && c.code){
         var wa = el("a", "btn btn-sm btn-whatsapp", "Envoyer le code sur WhatsApp");
         wa.target = "_blank"; wa.rel = "noopener";
-        wa.href = "https://wa.me/" + telWa(c.telephone) + "?text=" + encodeURIComponent("Bonjour " + c.nom + ", votre paiement pour le " + VENTE.nom + " est validé. Merci !\n\nVotre code de téléchargement : " + c.code + "\n\nTéléchargez le logiciel ici : " + lienClient(c.code) + "\n\nABA-GROUP — 69 17 93 70");
+        wa.href = "https://wa.me/" + telWa(c.telephone) + "?text=" + encodeURIComponent("Bonjour " + c.nom + ", votre paiement pour " + nomLog(c.logiciel) + " est validé. Merci !\n\nVotre code de téléchargement : " + c.code + "\n\nTéléchargez le logiciel ici : " + lienClient(c.code) + "\n\nABA-GROUP — 69 17 93 70");
         act.appendChild(wa);
         bouton("Révoquer l'accès", "btn-outline", function(b, m){ if(confirm("Désactiver le code " + c.code + " ? Le client ne pourra plus télécharger le logiciel.")) revoquer(c, b, m); });
       }
@@ -3261,7 +3291,7 @@
   }
   function validerCommande(c, b, m){
     if(!confirm("Confirmez-vous avoir reçu " + fcfa(c.prix) + " par Orange Money (payé par " + c.payeur + ", référence " + c.reference + ") ?")) return;
-    var d = fdb(), src = d.collection("fichiers").doc(VENTE.id), code = genCode(), dst = d.collection("telechargements").doc(code);
+    var d = fdb(), src = d.collection("fichiers").doc(c.logiciel || VENTE.id), code = genCode(), dst = d.collection("telechargements").doc(code);
     var dire = function(t, cls){ m.hidden = false; m.className = "dl-msg " + (cls || ""); m.textContent = t; };
     b.disabled = true; dire("Préparation du téléchargement du client…");
     src.get().then(function(sn){
@@ -3278,9 +3308,45 @@
       dire("Validée. Le client voit son code ; envoyez-le-lui aussi sur WhatsApp.", "ok");
     }).catch(function(e){
       b.disabled = false;
-      dire(e && e.code === "pas-de-fichier" ? "Aucun fichier du logiciel n'est en ligne. Déposez-le d'abord dans l'onglet « Fichier du logiciel »." : erreurFr(e), "err");
+      dire(e && e.code === "pas-de-fichier" ? "Aucun fichier en ligne pour " + nomLog(c.logiciel) + ". Déposez-le d'abord dans l'onglet « Fichier du logiciel »." : erreurFr(e), "err");
     });
   }
+  /* Copie le fichier d'un logiciel vers une copie client ouverte par un nouveau code */
+  function copierPourClient(logiciel, commandeId, dire){
+    var d = fdb(), src = d.collection("fichiers").doc(logiciel), code = genCode(), dst = d.collection("telechargements").doc(code);
+    return src.get().then(function(sn){
+      if(!sn.exists){ var e = new Error("fichier"); e.code = "pas-de-fichier"; throw e; }
+      var meta = sn.data();
+      return lireMorceaux(src, meta.parts).then(function(mx){
+        return ecrireMorceaux(dst, mx, function(k, n){ dire("Copie du logiciel pour le client : " + k + "/" + n + "…"); });
+      }).then(function(){
+        return dst.set({nom: meta.nom, type: meta.type, taille: meta.taille, parts: meta.parts, version: meta.version || null, commande: commandeId, creeLe: firebase.firestore.FieldValue.serverTimestamp()});
+      });
+    }).then(function(){ return code; });
+  }
+  /* Accès créé par l'administrateur (BAARA RH sur devis, paiement en main propre…) */
+  document.getElementById("accesForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = this, m = document.getElementById("accesMsg"), b = document.getElementById("accesGo");
+    var dire = function(t, cls){ m.hidden = false; m.className = "dl-msg " + (cls || ""); m.textContent = t; };
+    if(!admActif()){ dire("Connexion en ligne nécessaire (reconnectez-vous avec votre code administrateur).", "err"); return; }
+    var logiciel = f.logiciel.value, nom = f.nom.value.trim(), tel = f.telephone.value.trim(), prix = Number(f.prix.value) || 0, ref = f.reference.value.trim();
+    if(!confirm("Créer un accès à " + nomLog(logiciel) + " pour " + nom + " (" + fcfa(prix) + " payés) ?")) return;
+    var d = fdb(), cmd = d.collection("commandes").doc();
+    b.disabled = true; dire("Préparation du téléchargement du client…");
+    copierPourClient(logiciel, cmd.id, dire).then(function(code){
+      var ts = firebase.firestore.FieldValue.serverTimestamp();
+      return cmd.set({logiciel: logiciel, prix: prix, nom: nom, telephone: tel, payeur: tel, reference: ref || "—", statut: "validee", code: code, manuel: true, creeLe: ts, valideeLe: ts}).then(function(){ return code; });
+    }).then(function(code){
+      dire("Accès créé. Code : " + code + ". Envoyez-le au client avec le bouton WhatsApp de la commande, dans « Validées ».", "ok");
+      f.reset();
+      admFiltre = "validee";
+      document.querySelectorAll("#cmdFiltres .chip").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-f") === "validee"); });
+      afficherCommandes();
+    }).catch(function(e){
+      dire(e && e.code === "pas-de-fichier" ? "Aucun fichier en ligne pour " + nomLog(logiciel) + ". Déposez-le d'abord dans l'onglet « Fichier du logiciel »." : erreurFr(e), "err");
+    }).then(function(){ b.disabled = false; });
+  });
   function revoquer(c, b, m){
     var d = fdb(), ref = d.collection("telechargements").doc(c.code);
     b.disabled = true;
@@ -3293,22 +3359,31 @@
     }).catch(function(e){ b.disabled = false; m.hidden = false; m.className = "dl-msg err"; m.textContent = erreurFr(e); });
   }
   function infoFichier(){
-    var z = document.getElementById("fichierInfo");
-    fdb().collection("fichiers").doc(VENTE.id).get().then(function(sn){
-      document.getElementById("fichierSupprimer").hidden = !sn.exists;
-      if(!sn.exists){ z.innerHTML = "<b>Aucun fichier en ligne.</b> Déposez le logiciel ci-dessous avant de valider la première commande."; return; }
-      var f = sn.data();
-      z.innerHTML = "Fichier actuel : <b>" + esc(f.nom) + "</b> (" + Math.round(f.taille / 1024) + " Ko), mis en ligne le " + quand(f.majLe) + ".";
+    var z = document.getElementById("fichierInfo"), ids = Object.keys(LOGICIELS);
+    Promise.all(ids.map(function(id){ return fdb().collection("fichiers").doc(id).get(); })).then(function(sns){
+      z.innerHTML = '<b>Fichiers en ligne</b>' + sns.map(function(sn, i){
+        var f = sn.exists ? sn.data() : null;
+        return '<div class="fichier-ligne"><span>' + esc(LOGICIELS[ids[i]]) + '</span>' + (f ? '<b>' + esc(f.nom) + '</b> (' + Math.round(f.taille / 1024) + ' Ko, le ' + quand(f.majLe) + ')' : '<em>aucun fichier</em>') + '</div>';
+      }).join("");
+      document.getElementById("fichierSupprimer").hidden = !sns[ids.indexOf(fichierLog)].exists;
     }).catch(function(e){ z.textContent = erreurFr(e); });
   }
+  document.getElementById("fichierChoix").addEventListener("click", function(e){
+    var c = e.target.closest(".chip"); if(!c) return;
+    fichierLog = c.getAttribute("data-log");
+    this.querySelectorAll(".chip").forEach(function(x){ x.classList.toggle("on", x === c); });
+    document.getElementById("fichierInputLabel").textContent = "Nouveau fichier pour " + LOGICIELS[fichierLog];
+    document.getElementById("fichierMsg").hidden = true;
+    if(admActif()) infoFichier();
+  });
   /* Supprime le fichier d'origine (les copies des clients déjà validés restent,
      sauf si l'on révoque leur accès dans l'onglet Commandes). */
   document.getElementById("fichierSupprimer").addEventListener("click", function(){
     var m = document.getElementById("fichierMsg"), b = this;
     var dire = function(t, cls){ m.hidden = false; m.className = "dl-msg " + (cls || ""); m.textContent = t; };
     if(!admActif()){ dire("Connexion en ligne nécessaire (reconnectez-vous avec votre code administrateur).", "err"); return; }
-    if(!confirm("Supprimer le fichier du logiciel en ligne ? Plus aucune commande ne pourra être validée tant que vous n'en aurez pas déposé un nouveau.")) return;
-    var ref = fdb().collection("fichiers").doc(VENTE.id);
+    if(!confirm("Supprimer le fichier en ligne de " + LOGICIELS[fichierLog] + " ? Plus aucune commande de ce logiciel ne pourra être validée tant que vous n'en aurez pas déposé un nouveau.")) return;
+    var ref = fdb().collection("fichiers").doc(fichierLog);
     b.disabled = true; dire("Suppression…");
     ref.get().then(function(sn){
       var n = sn.exists ? (sn.data().parts || 0) : 0, l = [];
@@ -3325,19 +3400,20 @@
     var inp = document.getElementById("fichierInput"), f = inp.files && inp.files[0], m = document.getElementById("fichierMsg"), b = this;
     var dire = function(t, cls){ m.hidden = false; m.className = "dl-msg " + (cls || ""); m.textContent = t; };
     if(!f){ dire("Choisissez d'abord le fichier du logiciel.", "err"); return; }
+    if(!confirm("Mettre « " + f.name + " » en ligne comme fichier de " + LOGICIELS[fichierLog] + " ?")) return;
     if(!admActif()){ dire("Connexion en ligne nécessaire (reconnectez-vous avec votre code administrateur).", "err"); return; }
     if(f.size > 25 * 1024 * 1024){ dire("Fichier trop gros (plus de 25 Mo). Compressez-le en .zip.", "err"); return; }
     var rd = new FileReader();
     rd.onload = function(){
       var b64 = String(rd.result).split(",")[1] || "", mx = [];
       for(var i = 0; i < b64.length; i += MORCEAU) mx.push(b64.slice(i, i + MORCEAU));
-      var ref = fdb().collection("fichiers").doc(VENTE.id), ancien = 0;
+      var ref = fdb().collection("fichiers").doc(fichierLog), ancien = 0, cible = LOGICIELS[fichierLog];
       b.disabled = true; dire("Envoi…");
       ref.get().then(function(sn){ ancien = sn.exists ? sn.data().parts : 0; })
       .then(function(){ return ecrireMorceaux(ref, mx, function(k, n){ dire("Envoi du fichier : " + k + "/" + n + "…"); }); })
       .then(function(){ var l = []; for(var i = mx.length; i < ancien; i++) l.push(ref.collection("parts").doc(String(i)).delete()); return Promise.all(l); })
       .then(function(){ return ref.set({nom: f.name, type: f.type || "application/octet-stream", taille: f.size, parts: mx.length, version: Date.now(), majLe: firebase.firestore.FieldValue.serverTimestamp()}); })
-      .then(function(){ dire("Fichier mis en ligne. Les prochaines validations recevront cette version.", "ok"); inp.value = ""; infoFichier(); })
+      .then(function(){ dire("Fichier mis en ligne pour " + cible + ". Les prochains clients de ce logiciel recevront cette version.", "ok"); inp.value = ""; infoFichier(); })
       .catch(function(e){ dire(erreurFr(e), "err"); })
       .then(function(){ b.disabled = false; });
     };

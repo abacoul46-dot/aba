@@ -17,7 +17,7 @@ service cloud.firestore {
 
     // Commandes du logiciel : un visiteur peut créer une commande « en attente »
     // et relire la sienne (son identifiant aléatoire sert de secret).
-    // Seul l'admin peut lister, valider, refuser ou supprimer.
+    // Seul l'admin peut lister, valider, refuser, supprimer, ou créer un accès lui-même.
     match /commandes/{id} {
       allow create: if request.resource.data.keys().hasOnly(['logiciel', 'prix', 'nom', 'telephone', 'payeur', 'email', 'reference', 'statut', 'creeLe'])
                     && request.resource.data.keys().hasAll(['logiciel', 'prix', 'nom', 'telephone', 'payeur', 'reference', 'statut', 'creeLe'])
@@ -30,6 +30,7 @@ service cloud.firestore {
                     && request.resource.data.reference is string && request.resource.data.reference.size() >= 3 && request.resource.data.reference.size() <= 60
                     && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 80))
                     && request.resource.data.creeLe == request.time;
+      allow create: if estAdmin();
       allow get: if true;
       allow list, update, delete: if estAdmin();
     }
