@@ -22,8 +22,8 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasOnly(['logiciel', 'prix', 'nom', 'telephone', 'payeur', 'email', 'reference', 'statut', 'creeLe'])
                     && request.resource.data.keys().hasAll(['logiciel', 'prix', 'nom', 'telephone', 'payeur', 'reference', 'statut', 'creeLe'])
                     && request.resource.data.statut == 'en_attente'
-                    && request.resource.data.logiciel == 'rh-paie'
-                    && request.resource.data.prix == 150000
+                    && ((request.resource.data.logiciel == 'rh-paie' && request.resource.data.prix == 150000)
+                        || (request.resource.data.logiciel == 'baara-rh' && request.resource.data.prix == 200000))
                     && request.resource.data.nom is string && request.resource.data.nom.size() >= 2 && request.resource.data.nom.size() <= 80
                     && request.resource.data.telephone is string && request.resource.data.telephone.size() >= 8 && request.resource.data.telephone.size() <= 20
                     && request.resource.data.payeur is string && request.resource.data.payeur.size() >= 8 && request.resource.data.payeur.size() <= 20

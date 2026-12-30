@@ -965,6 +965,7 @@
   .acces-box{border:1px dashed var(--border); border-radius:12px; padding:10px 14px; margin-bottom:14px;}
   .acces-box summary{cursor:pointer; font-weight:700; color:var(--blue-600); font-size:14px;}
   .acces-box .admin-form{margin-top:10px; border-top:0; padding-top:0;}
+  .achat-abo{display:block; font-family:var(--font-body); font-size:13px; font-weight:600; color:var(--text-3); margin-top:2px;}
 </style>
 
 </head>
@@ -1336,7 +1337,7 @@
         <details><summary>Et si j'ai un problème après l'achat ?</summary><p>Vous avez 3 mois d'assistance gratuite : on répond à vos questions et on corrige le classeur à distance si besoin.</p></details>
         <details><summary>Puis-je être remboursé ?</summary><p>Non : comme il s'agit d'un fichier téléchargé, l'achat n'est pas remboursable. C'est pourquoi la vidéo et l'aperçu sont gratuits : regardez-les et posez-nous vos questions avant d'acheter.</p></details>
         <details><summary>Pouvez-vous l'installer et former mon équipe ?</summary><p>Oui, sur place à Bamako ou à distance. Demandez-nous le tarif sur WhatsApp.</p></details>
-        <details><summary>Quelle différence avec BAARA RH ?</summary><p>BAARA RH s'utilise en ligne et sert au suivi et à l'évaluation du personnel ; il est installé sur devis. Le classeur RH & Paie se concentre sur la paie et les documents RH, sous Excel, à prix fixe.</p></details>
+        <details><summary>Quelle différence avec BAARA RH ?</summary><p>BAARA RH s'utilise en ligne et sert au suivi et à l'évaluation du personnel ; il coûte 200 000 FCFA, plus un abonnement de 10 000 FCFA par an. Le classeur RH & Paie se concentre sur la paie et les documents RH, sous Excel, à prix fixe.</p></details>
       </div>
     </section>
 
@@ -1362,7 +1363,7 @@
       <p>ABA-GROUP, Bamako (Mali). Téléphone et WhatsApp : 69 17 93 70. E-mail : abagroupmali@gmail.com.</p>
 
       <h3>2. Produits et prix</h3>
-      <p>Les prix sont indiqués en francs CFA (FCFA). Le logiciel de gestion RH &amp; Paie est vendu 150 000 FCFA, en paiement unique. Le prix des ordinateurs est celui affiché sur la fiche, ou celui que nous vous confirmons sur WhatsApp quand il est « à définir ». BAARA RH est vendu sur devis.</p>
+      <p>Les prix sont indiqués en francs CFA (FCFA). Le logiciel de gestion RH &amp; Paie est vendu 150 000 FCFA, en paiement unique. Le prix des ordinateurs est celui affiché sur la fiche, ou celui que nous vous confirmons sur WhatsApp quand il est « à définir ». BAARA RH 1.1 est vendu 200 000 FCFA, plus un abonnement annuel de 10 000 FCFA pour continuer à l'utiliser en ligne.</p>
 
       <h3>3. Paiement</h3>
       <p>Vous payez par Orange Money au 72 21 02 16, ou en espèces à la livraison ou en magasin. Pour un paiement Orange Money, la commande est confirmée une fois que nous avons vérifié la réception du montant exact.</p>
@@ -1642,7 +1643,7 @@
         <p class="admin-note" style="margin:0 0 14px;">Avant de valider, vérifiez sur le téléphone 72 21 02 16 que le SMS Orange Money correspond (montant, numéro qui a payé et référence). La validation crée le code du client et lui ouvre le téléchargement.</p>
         <details class="acces-box" id="accesBox">
           <summary>+ Créer un accès pour un client qui a déjà payé</summary>
-          <p class="form-note">Pour BAARA RH (sur devis), ou un paiement reçu en main propre. Le client recevra un code pour télécharger le logiciel.</p>
+          <p class="form-note">Pour un paiement reçu en main propre ou par virement. Le client recevra un code pour télécharger le logiciel.</p>
           <form id="accesForm" class="admin-form">
             <div class="field"><label>Logiciel</label><select name="logiciel"><option value="baara-rh">BAARA RH 1.1</option><option value="rh-paie">RH &amp; Paie (Excel)</option></select></div>
             <div class="field"><label>Montant payé (FCFA)</label><input name="prix" type="number" min="0" required></div>
@@ -1811,7 +1812,7 @@
     {
       id: "baara-rh",
       name: "BAARA RH 1.1",
-      tag: "En ligne · Sur devis",
+      tag: "En ligne · 200 000 FCFA",
       intro: "Le suivi de votre personnel, en ligne, à l'adresse de votre entreprise.",
       features: ["Dossiers du personnel","Pointage des présences","Congés et absences","Évaluation du personnel"],
       waMessage: "Bonjour ABA-GROUP, je souhaite une démonstration de BAARA RH 1.1 pour mon entreprise."
@@ -2313,14 +2314,15 @@
         liens.push('<button type="button" class="soft-link" data-demo="rh">' + PLAY + 'Démo vidéo (6 min)</button>');
         liens.push('<a class="soft-link" href="#logiciel-rh">Tout savoir →</a>');
       } else if(s.id === "baara-rh"){
-        prix = '<b>Sur devis</b><small>Selon l\'effectif</small>';
-        action = '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Demander une démo</a>';
-        liens.push('<a class="soft-link" href="#telechargement">Déjà client ? Télécharger →</a>');
+        prix = '<b>200 000 FCFA</b><small>+ 10 000 FCFA / an</small>';
+        action = '<button type="button" class="btn btn-om" data-acheter="baara-rh">Acheter</button>';
+        liens.push('<a class="soft-link" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Démo</a>');
+        liens.push('<a class="soft-link" href="#telechargement">Déjà client ?</a>');
       } else {
         prix = '';
         action = '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Nous contacter</a>';
       }
-      liens.push('<a class="soft-link" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Question ? WhatsApp</a>');
+      liens.push('<a class="soft-link" target="_blank" rel="noopener" href="' + waLink(s.waMessage) + '">Question ?</a>');
       card.innerHTML =
         '<div class="software-head">'+
           '<div class="software-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>'+
@@ -2405,6 +2407,11 @@
      Les règles de sécurité sont dans le fichier firestore.rules du dépôt.
   ========================================================= */
   var VENTE = { id: "rh-paie", nom: "Logiciel de gestion RH & Paie", prix: 150000, om: "72 21 02 16" };
+  var PRODUITS = {
+    "rh-paie":  { id: "rh-paie",  nom: "Logiciel de gestion RH & Paie", prix: 150000, om: VENTE.om },
+    "baara-rh": { id: "baara-rh", nom: "BAARA RH 1.1", prix: 200000, abo: 10000, om: VENTE.om }
+  };
+  var ACHAT = PRODUITS["rh-paie"];
   var MORCEAU = 700000;               /* caractères base64 par document (< 1 Mo) */
   var LS_CMD = "aba-commandes-v1";
   var SITE_URL = "https://abagroupmali.com/";
@@ -2482,9 +2489,11 @@
     document.body.style.overflow = "";
     if(achatSuivi){ achatSuivi(); achatSuivi = null; }
   }
-  function ouvrirAchat(){
+  function ouvrirAchat(id){
     if(document.getElementById("videoOverlay").classList.contains("open")) closeDemoVideo();
-    document.getElementById("achatPrix").textContent = fcfa(VENTE.prix);
+    ACHAT = PRODUITS[id] || PRODUITS["rh-paie"];
+    document.getElementById("achatTitle").textContent = ACHAT.nom;
+    document.getElementById("achatPrix").innerHTML = fcfa(ACHAT.prix) + (ACHAT.abo ? '<small class="achat-abo">puis ' + fcfa(ACHAT.abo) + ' par an</small>' : '');
     etapePaiement();
     document.getElementById("achatOverlay").classList.add("open");
     document.body.style.overflow = "hidden";
@@ -2493,8 +2502,8 @@
     var b = document.getElementById("achatBody");
     b.innerHTML =
       '<ol class="achat-steps">'+
-        '<li><b>Envoyez ' + fcfa(VENTE.prix) + ' par Orange Money</b> au numéro'+
-          '<div class="om-num"><span>' + VENTE.om + '</span><button type="button" class="btn btn-outline btn-sm" id="omCopy">Copier le numéro</button></div>'+
+        '<li><b>Envoyez ' + fcfa(ACHAT.prix) + ' par Orange Money</b> au numéro'+
+          '<div class="om-num"><span>' + ACHAT.om + '</span><button type="button" class="btn btn-outline btn-sm" id="omCopy">Copier le numéro</button></div>'+
           '<small>Le compte est au nom d\'ABA-GROUP. Faites un transfert classique depuis votre menu Orange Money.</small></li>'+
         '<li><b>Gardez le SMS</b> qu\'Orange Money vous envoie : on a besoin de la référence qu\'il contient.</li>'+
         '<li><b>Remplissez le formulaire ci-dessous.</b> Dès qu\'on a vérifié le paiement, votre code apparaît ici et on vous l\'envoie aussi sur WhatsApp.</li>'+
@@ -2508,12 +2517,13 @@
         '<p class="dl-msg err" id="acErr" hidden></p>'+
         '<button type="submit" class="btn btn-om btn-block" id="acGo">J\'ai payé — envoyer ma commande</button>'+
         '<p class="form-note">En envoyant votre commande, vous acceptez nos <a href="#conditions">conditions de vente</a>.</p>'+
-        '<p class="form-note">Montant : ' + fcfa(VENTE.prix) + '. C\'est une personne de l\'équipe qui vérifie chaque paiement, en général en quelques minutes pendant les heures de bureau.</p>'+
+        (ACHAT.abo ? '<p class="form-note"><b>Abonnement :</b> ' + fcfa(ACHAT.abo) + ' par an ensuite, pour continuer à utiliser BAARA RH en ligne. Nous vous contactons à l\'échéance.</p>' : '')+
+        '<p class="form-note">Montant : ' + fcfa(ACHAT.prix) + '. C\'est une personne de l\'équipe qui vérifie chaque paiement, en général en quelques minutes pendant les heures de bureau.</p>'+
       '</form>'+
       '<a class="achat-link" href="#telechargement" id="achatDejaCode">J\'ai déjà un code de téléchargement →</a>';
     document.getElementById("omCopy").addEventListener("click", function(){
       var bt = this, ok = function(){ bt.textContent = "Numéro copié ✓"; setTimeout(function(){ bt.textContent = "Copier le numéro"; }, 1800); };
-      try{ navigator.clipboard.writeText(VENTE.om.replace(/\s/g, "")).then(ok, ok); }catch(e){ ok(); }
+      try{ navigator.clipboard.writeText(ACHAT.om.replace(/\s/g, "")).then(ok, ok); }catch(e){ ok(); }
     });
     document.getElementById("achatDejaCode").addEventListener("click", fermerAchat);
     document.getElementById("achatForm").addEventListener("submit", function(ev){
@@ -2524,7 +2534,7 @@
       if(v("acTel").replace(/\D/g, "").length < 8 || v("acPayeur").replace(/\D/g, "").length < 8){ err.textContent = "Vérifiez les numéros de téléphone (8 chiffres minimum)."; err.hidden = false; return; }
       var d = fdb();
       if(!d){ err.textContent = "Connexion internet nécessaire pour envoyer la commande. Vérifiez la connexion puis rechargez la page."; err.hidden = false; return; }
-      var cmd = { logiciel: VENTE.id, prix: VENTE.prix, nom: v("acNom"), telephone: v("acTel"), payeur: v("acPayeur"),
+      var cmd = { logiciel: ACHAT.id, prix: ACHAT.prix, nom: v("acNom"), telephone: v("acTel"), payeur: v("acPayeur"),
                   reference: v("acRef"), statut: "en_attente", creeLe: firebase.firestore.FieldValue.serverTimestamp() };
       if(v("acMail")) cmd.email = v("acMail");
       go.disabled = true; go.textContent = "Envoi…";
@@ -2540,7 +2550,7 @@
   }
   function etapeSuivi(id, cmd){
     var b = document.getElementById("achatBody"), d = fdb();
-    var waMsg = "Bonjour ABA-GROUP, je viens de payer " + fcfa(VENTE.prix) + " par Orange Money pour le " + VENTE.nom +
+    var waMsg = "Bonjour ABA-GROUP, je viens de payer " + fcfa(ACHAT.prix) + " par Orange Money pour le " + ACHAT.nom +
       ". Commande n° " + numCmd(id) + ", référence de transaction : " + cmd.reference + ". Merci de valider.";
     b.innerHTML = '<div class="suivi" id="suivi"></div>';
     function afficher(c){
@@ -2573,7 +2583,7 @@
   }
   document.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("[data-acheter]");
-    if(b){ e.preventDefault(); ouvrirAchat(); }
+    if(b){ e.preventDefault(); ouvrirAchat(b.getAttribute("data-acheter") || "rh-paie"); }
   });
   document.getElementById("achatClose").addEventListener("click", fermerAchat);
   document.getElementById("achatBody").addEventListener("click", function(e){ var a = e.target.closest("a[href^='#']"); if(a) fermerAchat(); });
